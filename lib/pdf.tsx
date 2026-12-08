@@ -319,7 +319,6 @@ function PropertyReportPage({ name, address, state, totals, propertyLabel }: Pro
 
   const reserveOffsetSentence = formatReserveOffsetSentence(
     state.repairs.startingCashReserve,
-    state.repairs.dedicatedCreditLine,
     totals.reserveOffsetAppliedSystems,
   );
   let repairsMethodology =
@@ -328,9 +327,9 @@ function PropertyReportPage({ name, address, state, totals, propertyLabel }: Pro
     'HomeAdvisor, and Homewyse.';
   if (reserveOffsetSentence) {
     repairsMethodology += ` ${reserveOffsetSentence}`;
-    if (state.repairs.dedicatedCreditLine > 0) {
-      repairsMethodology += ` ${CREDIT_LINE_CAVEAT}`;
-    }
+  }
+  if (state.repairs.dedicatedCreditLine > 0) {
+    repairsMethodology += ` ${CREDIT_LINE_CAVEAT}`;
   }
 
   const maintenanceRatePercent = (MAINTENANCE_RATE_OF_VALUE * 100).toFixed(2);

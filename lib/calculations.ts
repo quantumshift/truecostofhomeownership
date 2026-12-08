@@ -121,10 +121,11 @@ type SystemKey = 'roof' | 'hvac' | 'waterHeater';
 // Fixed tie-break order used when two systems have the same years remaining.
 const TIE_BREAK_ORDER: SystemKey[] = ['roof', 'hvac', 'waterHeater'];
 
-// One pooled reserve offset (starting cash + dedicated credit line) is credited against whichever
-// system is soonest due, with any remainder rolling forward to the next-soonest system, down to a
-// floor of $0 per system. When the combined offset is $0 (the default), this returns the same
-// reserves as a plain cost / years-remaining / 12 calculation for every system.
+// The reserve offset is the starting cash only; the dedicated credit line is a backstop figure and
+// does not reduce the reserve. The cash is credited against whichever system is soonest due, with any
+// remainder rolling forward to the next-soonest system, down to a floor of $0 per system. When the
+// starting cash is $0 (the default), this returns the same reserves as a plain
+// cost / years-remaining / 12 calculation for every system.
 interface SystemReferenceEntry {
   lifespan: number;
   cost: number;
@@ -152,8 +153,8 @@ function calculateReserves(
     return TIE_BREAK_ORDER.indexOf(a.key) - TIE_BREAK_ORDER.indexOf(b.key);
   });
 
-  const combinedOffset = Math.max(0, repairs.startingCashReserve) + Math.max(0, repairs.dedicatedCreditLine);
-  let remainingOffset = combinedOffset;
+  // Only funded cash reduces the reserve. The dedicated credit line is borrowing capacity, not savings.
+  let remainingOffset = Math.max(0, repairs.startingCashReserve);
   const adjustedCosts: Record<SystemKey, number> = { roof: 0, hvac: 0, waterHeater: 0 };
   const appliedSystems: string[] = [];
 

@@ -33,7 +33,6 @@ export default function RepairsSection({
   const reserves = { roof: roofReserve, hvac: hvacReserve, waterHeater: waterHeaterReserve };
   const offsetSentence = formatReserveOffsetSentence(
     value.startingCashReserve,
-    value.dedicatedCreditLine,
     reserveOffsetAppliedSystems,
   );
   const systems = [

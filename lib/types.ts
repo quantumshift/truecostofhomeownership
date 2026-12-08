@@ -121,8 +121,8 @@ export interface SectionTotals {
   roofReserve: number;
   hvacReserve: number;
   waterHeaterReserve: number;
-  // Labels of systems that received part of the reserve offset (starting cash + credit line),
-  // in the order the offset was applied (soonest-due system first). Empty when no offset is set.
+  // Labels of systems that received part of the reserve offset (starting cash only; the credit line
+  // is a backstop figure), in the order applied (soonest-due system first). Empty when no cash is set.
   reserveOffsetAppliedSystems: string[];
   // Stage 2 result: trueMonthlyCost + repairsMonthly. The site's namesake, full planning number.
   grandTotal: number;
