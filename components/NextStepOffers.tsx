@@ -42,6 +42,15 @@ function OfferCard({
   );
 }
 
+export function EstimateDisclaimer() {
+  return (
+    <p className="text-xs text-neutral-400 leading-relaxed text-center">
+      Actual costs will vary by property, region, and other factors. Talk with your financial planner and real
+      estate advisor about this estimate.
+    </p>
+  );
+}
+
 export default function NextStepOffers() {
   return (
     <>
@@ -69,10 +78,7 @@ export default function NextStepOffers() {
         </div>
       </div>
 
-      <p className="text-xs text-neutral-400 leading-relaxed text-center">
-        Actual costs will vary by property, region, and other factors. Talk with your financial planner and real
-        estate advisor about this estimate.
-      </p>
+      <EstimateDisclaimer />
     </>
   );
 }

@@ -6,7 +6,7 @@ import { calculateSectionTotals } from '@/lib/calculations';
 import { formatCurrency, formatCurrencyWhole, isValidEmail } from '@/lib/format';
 import { HomeIcon, ShieldIcon, BoltIcon, WrenchIcon } from '../ui/Icons';
 import TierGroup from '../TierGroup';
-import NextStepOffers from '../NextStepOffers';
+import NextStepOffers, { EstimateDisclaimer } from '../NextStepOffers';
 
 type SubmitStatus = 'idle' | 'submitting' | 'success' | 'error';
 
@@ -329,7 +329,7 @@ export default function SummarySection(props: SummarySectionProps) {
         )}
       </div>
 
-      <NextStepOffers />
+      <EstimateDisclaimer />
     </section>
   );
 }
